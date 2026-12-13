@@ -1,0 +1,1 @@
+export const C = { blue: '#1E3A8A', navy: '#14243B', teal: '#80CBC4', bg: '#FAF8F3', white: '#FFFFFF', text: '#1B2A41', muted: '#64748B', paleBlue: '#E8EEF9', paleTeal: '#E4F2EF', green: '#278477', border: '#D9E1E8', red: '#B91C1C' };
