@@ -29,7 +29,7 @@ Install Node.js 22.13 or later, Android Studio, Android SDK Platform 37, Android
 From PowerShell:
 
 ```powershell
-cd "C:\Users\uditt\OneDrive\Desktop\Saarthi AI\mobile"
+cd mobile
 npm install
 ```
 
