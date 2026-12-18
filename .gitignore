@@ -15,3 +15,4 @@ __pycache__/
 *.keystore
 *.jks
 .deck-build/
+/deliverables/*.pptx
