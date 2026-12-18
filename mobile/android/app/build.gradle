@@ -2,7 +2,11 @@ apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.android'
 apply plugin: 'com.facebook.react'
 
-react { autolinkLibrariesWithApp() }
+react {
+  autolinkLibrariesWithApp()
+  // Bundle JavaScript into the debug APK so it can launch without Metro.
+  debuggableVariants = []
+}
 
 android {
   ndkVersion rootProject.ext.ndkVersion

@@ -1,14 +1,14 @@
 # Saarthi AI
 
-Voice first digital support for older adults. This project contains a bare React Native Android app and a FastAPI service with SQLite storage for local development.
+Voice first digital support for older adults. This project contains a bare React Native Android app with its demo backend logic bundled into the app, plus an optional FastAPI service for local development.
 
 ## Project map
 
 - `mobile/` — React Native Community CLI app with Home, AI Assistant, Learn and Reminders screens. Android Studio project: `mobile/android/`.
-- `backend/` — FastAPI API, SQLite models and seeded demonstration learning/reminder data.
+- `backend/` — optional FastAPI API and SQLite models for backend development.
 - `.env.example` — backend and optional AI provider configuration.
 
-The mobile app uses React Native 0.89 and React 19.3. The assistant uses local demo replies when the backend is unavailable. Reminder data is saved in the app, but system notifications and speech playback are not enabled in this build.
+The mobile app uses React Native 0.89 and React 19.3. Assistant demo replies and reminder data run locally on the device. The Android debug APK includes the JavaScript bundle, so the app does not need Metro or the computer backend after installation. System notifications and speech playback are not enabled in this build.
 
 ## Run the backend (optional)
 
@@ -22,30 +22,22 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 The API documentation is at `http://127.0.0.1:8000/docs`. SQLite is created at `backend/saarthi.db` on first run.
 
-## Install and open the Android app
+## Build a standalone Android app
 
 Install Node.js 22.13 or later, Android Studio, Android SDK Platform 37, Android SDK Build Tools 37, NDK `28.2.13676358`, and JDK 17. In Android Studio, set **Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK** to JDK 17.
 
-From PowerShell:
+From PowerShell, build a debug APK that includes the app bundle:
 
 ```powershell
 cd mobile
 npm install
+cd android
+.\gradlew.bat assembleDebug
 ```
 
-Start Metro in one PowerShell window:
+The APK is created at `mobile/android/app/build/outputs/apk/debug/app-debug.apk`. Transfer that APK to the phone using any method you prefer, open it on the phone, and install it. If Android asks, allow installs from the app used to open the APK. The installed app runs its demo backend logic on-device; it does not need a USB debugging session, Metro, Wi-Fi access to the computer, or the FastAPI server.
 
-```powershell
-npm start
-```
-
-Connect the phone by USB, enable **Developer options → USB debugging**, and accept the debugging prompt on the phone. In a second PowerShell window, run `adb devices` and then `adb reverse tcp:8081 tcp:8081`. In Android Studio choose **Open**, select `mobile/android`, wait for Gradle sync, select the phone in the device list, then press **Run ▶**. You can also install from the terminal with `npx react-native run-android --deviceId <device-id>`.
-
-The project is a normal React Native Android project; it does not use Expo Go, Expo CLI, or EAS.
-
-## Connect the optional backend from a physical phone
-
-The mobile app defaults to demo responses. To use the local API, start the backend with the command above and change `base` in `mobile/services/api.ts` from `http://10.0.2.2:8000` to the computer's Wi-Fi IPv4 address, for example `http://192.168.1.20:8000`. Allow Python through the Windows firewall on private networks if prompted.
+The project is a normal React Native Android project; it does not use Expo Go, Expo CLI, or EAS. If you choose **Run** from Android Studio, a USB-connected device is still an optional install/debug convenience. It is not needed for the app's backend at runtime.
 
 ## Current capabilities and limits
 
